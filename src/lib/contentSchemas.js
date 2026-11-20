@@ -12,7 +12,7 @@
 import { t } from './schema.js';
 
 export const ICON_NAMES = ['Cocktail', 'Cooking', 'Radio', 'Golf', 'Running', 'Meat', 'Camera', 'Book', 'Code'];
-export const HOME_BUILTIN_BLOCKS = ['about', 'rightNow', 'contact', 'otherStuff'];
+export const HOME_BUILTIN_BLOCKS = ['about', 'rightNow', 'press', 'contact', 'otherStuff'];
 
 export const LINK = t.object({
   label: t.string(),

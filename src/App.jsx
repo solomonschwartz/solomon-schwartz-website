@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { initializeApp } from 'firebase/app';
+import { getAnalytics } from 'firebase/analytics';
 import {
   getAuth,
   onAuthStateChanged,
@@ -45,6 +46,7 @@ const firebaseConfig = isSandbox ? JSON.parse(__firebase_config) : {
 };
 
 const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'portfolio-app';
@@ -1963,7 +1965,7 @@ const HomePage = ({ homeData }) => {
   const T = { fontSize: '0.95rem', color: '#4a6080', lineHeight: 1.75, fontFamily: "'Inter', sans-serif" };
   const H = { fontSize: '1rem', fontWeight: 500, color: '#1a2e44', marginBottom: '0.75rem', fontFamily: "'Inter', sans-serif" };
   const link = { color: '#1a2e44', textDecoration: 'underline', textDecorationColor: '#c8d4e0' };
-  const titles = { about: 'About', rightNow: 'Right now', contact: 'Get in touch', otherStuff: 'Other stuff', ...(hd.titles && typeof hd.titles === 'object' ? hd.titles : {}) };
+  const titles = { about: 'About', rightNow: 'Right now', contact: 'Get in touch', press: 'In the press', otherStuff: 'Other stuff', ...(hd.titles && typeof hd.titles === 'object' ? hd.titles : {}) };
   const custom = asList(hd.sections).filter(s => s && typeof s === 'object');
   const otherStuff = asList(hd.otherStuff);
   // `layout` lists block ids in order; anything left out is hidden.
@@ -1979,6 +1981,13 @@ const HomePage = ({ homeData }) => {
   const renderBlock = (id) => {
     if (id === 'about') return block(id, titles.about, <RichText text={hd.about} style={T} linkStyle={link} />);
     if (id === 'rightNow') return block(id, titles.rightNow, <RichText text={hd.rightNow} style={T} linkStyle={link} />);
+    if (id === 'press') return block(id, titles.press, (
+      <p style={T}>
+        Interviewed by{' '}
+        <a href="https://yucommentator.org/2023/10/ycsc-holds-inaugural-tech-career-fair/" target="_blank" rel="noopener noreferrer" style={link}>The Commentator</a>
+        {' '}as President of the Yeshiva College Student Council (2023).
+      </p>
+    ));
     if (id === 'contact') return block(id, titles.contact, (
       <p style={T}>
         The best way to reach me is by emailing{' '}
