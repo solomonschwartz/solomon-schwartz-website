@@ -21,6 +21,7 @@ import {
 } from 'firebase/firestore';
 import JsonEditor from './components/JsonEditor.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import JournalPage from './components/JournalPage.jsx';
 import RichText, { ContentBlock } from './components/RichText.jsx';
 import { renderInline } from './lib/inline.jsx';
 import { parseLenient } from './lib/lenientJson.js';
@@ -1811,6 +1812,7 @@ const Navigation = ({ currentPage, setCurrentPage, isAdmin }) => {
     { id: 'admin', label: 'Dashboard' },
     { id: 'ledger', label: 'Tracker' },
     { id: 'shb', label: 'Streak' },
+    { id: 'journal', label: 'Journal' },
   ] : [];
   const allTabs = [...publicTabs, ...adminTabs];
   const isActive = (id) => {
@@ -2398,6 +2400,7 @@ export default function App() {
   const renderPage = () => {
     if (currentPage === 'shb' && isAdmin) return <SHBPage user={user} />;
     if (currentPage === 'ledger' && isAdmin) return <LedgerPage user={user} />;
+    if (currentPage === 'journal' && isAdmin) return <JournalPage user={user} db={db} appId={appId} />;
     if (currentPage === 'admin' && isAdmin) return <AdminPage hobbies={hobbies} timelineItems={timelineItems} dbPathHobbies={dbPathHobbies} dbPathTimeline={dbPathTimeline} user={user} resumeData={resumeData} dbPathResume={dbPathResume} onResumeUpdate={setResumeData} homeData={homeData} dbPathHome={dbPathHome} onHomeUpdate={setHomeData} />;
     if (currentPage.startsWith('hobby-')) return <HobbyPage hobbyKey={currentPage.replace('hobby-', '')} hobbies={hobbies} setCurrentPage={setCurrentPage} />;
     if (currentPage === 'resume') return <ResumePage resumeData={resumeData} />;
